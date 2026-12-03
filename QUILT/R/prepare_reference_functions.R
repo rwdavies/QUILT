@@ -149,7 +149,12 @@ rare_common_validate_region_to_impute_when_using_regionStart <- function(
 }
 
 
-get_transMatRate_tc_H_and_smooth_cm <- function(sigmaCurrent_m, L_grid, shuffle_bin_radius) {
+get_transMatRate_tc_H_and_smooth_cm <- function(sigmaCurrent_m, L_grid, shuffle_bin_radius, min_not_jump_prob = 1e-50) {
+    ## floor the not-jump probability. the forward pass divides by it each grid,
+    ## so a near-zero value (very large nGen * cM between grids) overflows
+    ## alphaHat to inf / NaN. 1e-50 is still effectively "always jump"
+    ## done here (at run time) so that previously prepared references are covered too
+    sigmaCurrent_m[sigmaCurrent_m < min_not_jump_prob] <- min_not_jump_prob
     small_transMatRate_tc_H <- get_transMatRate_m("pseudoHaploid", sigmaCurrent_m)
     X <- get_transMatRate_m("pseudoHaploid", sigmaCurrent_m)
     full_transMatRate_t_H <- array(NA, c(dim(X)[1], dim(X)[2]))

@@ -20,6 +20,12 @@
 #include <math.h>
 #include <bitset>
 
+// In the forward pass (version2/3) alphaHat is carried up to a factor of
+// 1 / not_jump_prob per grid, so it grows when recombination between grids is
+// high (large nGen * cM) and few reads trigger the small-emission
+// normalization. Normalize once it gets this big to avoid overflow to inf/NaN.
+// Requires per-grid growth to be well below 1e208 (see not-jump floor in R).
+const double max_run_total_before_normalization = 1e100;
 
 Rcpp::IntegerVector rcpp_int_expand(arma::ivec& hapc, const int nSNPs);
 
@@ -804,6 +810,7 @@ void Rcpp_haploid_reference_single_forward_version2(
             if (
                 always_normalize |
                 (running_min_emission_prob < min_emission_prob_normalization_threshold) |
+                (run_total > max_run_total_before_normalization) |
                 (iGrid == (nGrids - 1))
             ) {
                 // normalize so that alphaHat_t_col has sum 1
@@ -1096,6 +1103,7 @@ void Rcpp_haploid_reference_single_forward_version3(
             if (
                 always_normalize |
                 (running_min_emission_prob < min_emission_prob_normalization_threshold) |
+                (run_total > max_run_total_before_normalization) |
                 (iGrid == (nGrids - 1))
             ) {
                 // normalize so that alphaHat_t_col has sum 1
