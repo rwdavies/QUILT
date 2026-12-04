@@ -35,7 +35,7 @@ jobs:
         run: |
           export MAKE="make -j6"
           sudo apt-get update -y
-          sudo apt-get install -qy build-essential libbz2-dev libcurl4-openssl-dev libxml2-dev libssl-dev zlib1g-dev liblzma-dev libdeflate-dev libncurses5-dev curl autoconf lzma-dev 
+          sudo apt-get install -qy build-essential libbz2-dev libcurl4-openssl-dev libxml2-dev libssl-dev zlib1g-dev liblzma-dev libdeflate-dev libncurses5-dev curl autoconf
           sudo apt-get install -qy r-base r-cran-devtools
           sudo bash ./scripts/install-dependencies.sh
           sudo Rscript ./scripts/install-r-dependencies.R
