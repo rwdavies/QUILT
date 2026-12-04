@@ -1,3 +1,6 @@
+* v2.0.6
+    * fix bug causing overflow issues with high read depth and/or high recombination rate
+
 * v2.0.5
     * reduce RAM when outputting many samples in VCF
 * v2.0.4
